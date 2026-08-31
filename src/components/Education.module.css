@@ -1,0 +1,60 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.scoreCircle {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(0,212,255,0.15));
+  border: 2px solid rgba(108, 99, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: 'Fira Code', monospace;
+  color: #00d4ff;
+  padding: 0.25rem;
+}
+
+.info { flex: 1; }
+
+.institution {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+  line-height: 1.35;
+}
+
+.degree {
+  font-size: 0.85rem;
+  color: rgba(108, 99, 255, 0.9);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  color: rgba(240, 240, 255, 0.3);
+}

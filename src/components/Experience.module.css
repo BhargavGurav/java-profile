@@ -1,0 +1,69 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #6c63ff, #00d4ff, transparent);
+  border-radius: 2px;
+}
+
+@media (max-width: 600px) {
+  .timeline::before { display: none; }
+}
+
+.card {
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: 1.8rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #6c63ff;
+  border: 2px solid #0a0a1a;
+  box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.25);
+}
+
+@media (max-width: 600px) {
+  .card::before { display: none; }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.role {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.company {
+  font-size: 0.88rem;
+  color: rgba(108, 99, 255, 0.9);
+  font-weight: 500;
+}
+
+.period {
+  white-space: nowrap;
+  margin-top: 0.15rem;
+}
