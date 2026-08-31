@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { personalInfo } from '../data/resumeData';
 import styles from './Hero.module.css';
 
@@ -11,63 +12,68 @@ export default function Hero() {
 
   return (
     <section id="hero" className={styles.hero}>
-      <div className={`container ${styles.content}`}>
-        {/* Avatar / Photo */}
-        <div className={styles.avatarWrap}>
-          {personalInfo.photo && !imgError ? (
-            <img
-              src={personalInfo.photo}
-              alt={personalInfo.name}
-              className={styles.photo}
-              onError={() => setImgError(true)}
-            />
-          ) : (
-            <div className={styles.initials}>{initials}</div>
-          )}
+      <div className={`container ${styles.inner}`}>
+        {/* Left: text */}
+        <div className={styles.text}>
           {personalInfo.openToWork && (
-            <span className={styles.status}>Open to Work</span>
+            <span className={styles.badge}>
+              <span className={styles.dot} />
+              Open to Work
+            </span>
           )}
-        </div>
 
-        {/* Text */}
-        <div className={styles.textBlock}>
-          <p className={styles.greeting}>Hi, I&apos;m</p>
-          <h1 className={styles.name}>
-            {personalInfo.name.split(' ').map((word, i) => (
-              <span key={i} className={i === 1 ? 'gradient-text' : ''}>{word} </span>
-            ))}
-          </h1>
-          <h2 className={styles.title}>{personalInfo.title}</h2>
+          <p className={styles.greeting}>HI, I&apos;M</p>
+          <h1 className={`${styles.name} gradient-text`}>{personalInfo.name}</h1>
+          <h2 className={styles.role}>
+            <span className={styles.cursor}>&gt;</span> {personalInfo.title}
+          </h2>
           <p className={styles.tagline}>{personalInfo.tagline}</p>
 
-          {/* Contact chips */}
-          <div className={styles.chips}>
-            <a href={`mailto:${personalInfo.email}`} className={styles.chip}>
-              <span>✉</span> {personalInfo.email}
+          <div className={styles.contacts}>
+            <a href={`mailto:${personalInfo.email}`} className={styles.contactLink}>
+              <FiMail /> {personalInfo.email}
             </a>
-            <a href={`tel:${personalInfo.phone}`} className={styles.chip}>
-              <span>📱</span> {personalInfo.phone}
+            <a href={`tel:${personalInfo.phone}`} className={styles.contactLink}>
+              <FiPhone /> {personalInfo.phone}
             </a>
-            <span className={styles.chip}>
-              <span>📍</span> {personalInfo.location}
+            <span className={styles.contactLink}>
+              <FiMapPin /> {personalInfo.location}
             </span>
           </div>
 
-          {/* CTA buttons */}
-          <div className={styles.ctas}>
-            <a href={personalInfo.githubUrl} target="_blank" rel="noreferrer" className={styles.btnPrimary}>
-              GitHub Profile
+          <div className={styles.actions}>
+            <a href={personalInfo.githubUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+              <FiGithub /> GitHub Profile
             </a>
-            <a href="#projects" className={styles.btnSecondary}>
-              View Projects
-            </a>
+            {personalInfo.linkedinUrl && (
+              <a href={personalInfo.linkedinUrl} target="_blank" rel="noreferrer" className="btn btn-outline">
+                <FiLinkedin /> LinkedIn
+              </a>
+            )}
           </div>
+        </div>
+
+        {/* Right: avatar */}
+        <div className={styles.avatarWrap}>
+          <div className={styles.avatarRing}>
+            {personalInfo.photo && !imgError ? (
+              <img
+                src={personalInfo.photo}
+                alt={personalInfo.name}
+                className={styles.photo}
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className={styles.initials}>{initials}</div>
+            )}
+          </div>
+          <div className={styles.glow} />
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <a href="#skills" className={styles.scrollDown} aria-label="Scroll down">
-        <span />
+      <a href="#skills" className={styles.scrollHint}>
+        <span>Scroll down</span>
+        <span className={styles.arrow}>↓</span>
       </a>
     </section>
   );

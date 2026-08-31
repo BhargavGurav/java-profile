@@ -6,24 +6,35 @@
 
 :root {
   --bg-start: #0a0a1a;
-  --bg-mid: #0d0d2b;
-  --bg-end: #0f0a1e;
+  --bg-mid:   #0d1b3e;
+  --bg-end:   #1a0a2e;
+
   --accent-1: #6c63ff;
   --accent-2: #00d4ff;
   --accent-3: #ff6b9d;
 
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-hover: rgba(255, 255, 255, 0.09);
-  --glass-blur: blur(16px);
+  /* python-profile compatible aliases */
+  --accent-blue:   #4f9cf9;
+  --accent-purple: #a855f7;
+  --accent-cyan:   #22d3ee;
+  --accent-green:  #34d399;
 
-  --text-primary: #f0f0ff;
-  --text-secondary: rgba(240, 240, 255, 0.7);
-  --text-muted: rgba(240, 240, 255, 0.45);
+  --glass-bg:     rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hover:  rgba(255, 255, 255, 0.09);
+  --glass-blur:   blur(16px);
+
+  --text-primary:   #f0f4ff;
+  --text-secondary: rgba(240, 244, 255, 0.65);
+  --text-muted:     rgba(240, 244, 255, 0.40);
 
   --section-padding: 5rem 1.5rem;
   --card-radius: 20px;
   --card-padding: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
   --transition: all 0.3s ease;
 }
@@ -38,7 +49,8 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Inter', sans-serif;
-  background: var(--bg-start);
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+  min-height: 100vh;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -57,25 +69,20 @@ body::after {
 }
 
 body::before {
-  width: 600px;
-  height: 600px;
-  background: var(--accent-1);
-  top: -200px;
-  left: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #4f9cf9, transparent 70%);
+  top: -150px; right: -100px;
 }
-
 body::after {
-  width: 500px;
-  height: 500px;
-  background: var(--accent-2);
-  bottom: -200px;
-  right: -200px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #a855f7, transparent 70%);
+  bottom: -100px; left: -80px;
   animation-delay: -6s;
 }
 
 @keyframes float {
   from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(60px, 40px) scale(1.1); }
+  to   { transform: translate(40px, 30px) scale(1.08); }
 }
 
 .container {
@@ -123,7 +130,8 @@ section {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--accent-1), transparent);
+  background: linear-gradient(90deg, var(--glass-border), transparent);
+  margin-left: 16px;
 }
 
 .gradient-text {
@@ -149,6 +157,58 @@ section {
 .badge:hover {
   background: rgba(108, 99, 255, 0.3);
   border-color: var(--accent-1);
+}
+
+/* pill — used by Skills and other tag lists */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(79, 156, 249, 0.12);
+  border: 1px solid rgba(79, 156, 249, 0.3);
+  color: var(--accent-blue);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.pill:hover {
+  background: rgba(79, 156, 249, 0.22);
+  border-color: rgba(79, 156, 249, 0.55);
+}
+
+/* global button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(79, 156, 249, 0.35);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 30px rgba(79, 156, 249, 0.55);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+.btn-outline:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: rgba(79, 156, 249, 0.08);
 }
 
 .period {

@@ -14,26 +14,38 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState('#hero');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const handleNav = (href) => {
+    setActiveLink(href);
+    setOpen(false);
+  };
 
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
-        <a href="#hero" className={styles.logo}>
+        <a href="#hero" className={styles.logo} onClick={() => handleNav('#hero')}>
           <span className="gradient-text">{personalInfo.name.split(' ')[0]}</span>
           <span className={styles.dot}>.</span>
         </a>
 
         {/* Desktop links */}
-        <ul className={styles.links}>
+        <ul className={`${styles.links} ${open ? styles.open : ''}`}>
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className={styles.link}>{link.label}</a>
+              <a
+                href={link.href}
+                className={`${styles.link} ${activeLink === link.href ? styles.active : ''}`}
+                onClick={() => handleNav(link.href)}
+              >
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -44,24 +56,11 @@ export default function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
-          <span className={open ? styles.barTop : styles.bar} />
-          <span className={open ? styles.barHide : styles.bar} />
-          <span className={open ? styles.barBot : styles.bar} />
+          <span className={open ? styles.bar1Open : ''} />
+          <span className={open ? styles.bar2Open : ''} />
+          <span className={open ? styles.bar3Open : ''} />
         </button>
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <ul className={styles.mobileMenu}>
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className={styles.mobileLink} onClick={() => setOpen(false)}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
     </nav>
   );
 }

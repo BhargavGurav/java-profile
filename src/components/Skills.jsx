@@ -18,7 +18,7 @@ export default function Skills() {
                 </div>
                 <div className={styles.badges}>
                   {group.items.map((item) => (
-                    <span key={item} className="badge">{item}</span>
+                    <span key={item} className="pill">{item}</span>
                   ))}
                 </div>
               </div>
